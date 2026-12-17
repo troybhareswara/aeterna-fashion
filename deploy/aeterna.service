@@ -1,0 +1,22 @@
+[Unit]
+Description=Aeterna Fashion Go Backend API
+After=network.target
+ConditionFileIsExecutable=/opt/aeterna/bin/aeterna-server
+
+[Service]
+Type=simple
+User=aeterna
+Group=aeterna
+WorkingDirectory=/var/lib/aeterna
+ExecStart=/opt/aeterna/bin/aeterna-server
+Restart=on-failure
+RestartSec=3
+MemoryMax=300M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/aeterna
+
+[Install]
+WantedBy=multi-user.target

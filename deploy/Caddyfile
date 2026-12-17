@@ -1,0 +1,56 @@
+(security_headers) {
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+}
+
+(aeterna_routes) {
+	encode zstd gzip
+
+	handle /healthz {
+		header Content-Type "text/plain; charset=utf-8"
+		respond "OK" 200
+	}
+
+	handle_path /media/* {
+		root * /var/lib/aeterna/media
+		header Cache-Control "public, max-age=2592000, immutable"
+		file_server
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8080
+	}
+
+	@has_static {
+		file {
+			root /var/www/aeterna
+			try_files {path} {path}/index.html /index.html
+		}
+	}
+	handle @has_static {
+		root * /var/www/aeterna
+		rewrite * {file_match.relative}
+		file_server
+	}
+
+	handle {
+		header Content-Type "text/plain; charset=utf-8"
+		respond "AETERNA NODE ONLINE" 200
+	}
+}
+
+aeterna.bhareswara.site {
+	import security_headers
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	import aeterna_routes
+}
+
+http:// {
+	import security_headers
+	import aeterna_routes
+}
