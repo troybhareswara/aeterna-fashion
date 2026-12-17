@@ -6,4 +6,11 @@ updates:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
-  # Add /backend (gomod) and /frontend (npm) once their manifests exist; Dependabot errors on missing paths.
+
+  - package-ecosystem: "gomod"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+  # Add /frontend (npm) once frontend/package.json exists in Phase 4.
