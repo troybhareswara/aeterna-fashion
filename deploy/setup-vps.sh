@@ -61,10 +61,32 @@ if ! id -u aeterna >/dev/null 2>&1; then
   useradd --system --no-create-home --shell /usr/sbin/nologin aeterna
 fi
 
-mkdir -p /opt/aeterna/bin /var/www/aeterna /var/lib/aeterna/data /var/lib/aeterna/media
+if ! getent group aeternastage >/dev/null 2>&1; then
+  groupadd --system aeternastage
+fi
+
+if ! id -u aeternadeploy >/dev/null 2>&1; then
+  useradd -m -s /bin/bash -G aeternastage aeternadeploy
+else
+  usermod -aG aeternastage aeternadeploy
+fi
+
+mkdir -p /opt/aeterna/bin /var/www/aeterna /var/lib/aeterna/data /var/lib/aeterna/data/proofs /var/lib/aeterna/media /etc/aeterna /var/cache/aeterna-stage
 chown -R aeterna:aeterna /var/lib/aeterna
-chmod 750 /var/lib/aeterna/data
+chmod 750 /var/lib/aeterna/data /var/lib/aeterna/data/proofs
 chmod 755 /var/lib/aeterna/media /var/www/aeterna
+chown root:aeterna /etc/aeterna
+chmod 750 /etc/aeterna
+chown root:aeternastage /var/cache/aeterna-stage
+chmod 2770 /var/cache/aeterna-stage
+
+if [ -f /tmp/install-release.sh ]; then
+  install -o root -g root -m 0755 /tmp/install-release.sh /usr/local/sbin/aeterna-install-release
+  printf '%s\n' 'aeternadeploy ALL=(root) NOPASSWD: /usr/local/sbin/aeterna-install-release' >/etc/sudoers.d/aeterna-deploy
+  chmod 0440 /etc/sudoers.d/aeterna-deploy
+  visudo -cf /etc/sudoers.d/aeterna-deploy
+  rm -f /tmp/install-release.sh
+fi
 
 install -m 0644 /tmp/aeterna.service /etc/systemd/system/aeterna.service
 install -m 0644 /tmp/Caddyfile /etc/caddy/Caddyfile

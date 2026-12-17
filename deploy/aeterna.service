@@ -8,6 +8,7 @@ Type=simple
 User=aeterna
 Group=aeterna
 WorkingDirectory=/var/lib/aeterna
+EnvironmentFile=-/etc/aeterna/env
 ExecStart=/opt/aeterna/bin/aeterna-server
 Restart=on-failure
 RestartSec=3
