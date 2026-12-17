@@ -251,7 +251,7 @@ input[type="checkbox"]:not(:disabled),
 }
 
 .ysl-input-underline::placeholder {
-  color: var(--ysl-ink-secondary);
+  color: var(--ysl-ink-secondary-on-stone);
   font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;

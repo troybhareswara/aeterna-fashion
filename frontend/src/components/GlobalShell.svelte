@@ -241,6 +241,9 @@
       <nav class="secondary-nav" aria-label="Client links">
         <a href="/shop" class="nav-item">CATALOG</a>
         <a href="/maison" class="nav-item">LA MAISON</a>
+        {#if authState.user?.role === 'ADMIN'}
+          <a href="/admin" class="nav-item">ADMIN</a>
+        {/if}
         <a href="/account" class="nav-item">{authState.user ? 'ACCOUNT' : 'LOGIN'}</a>
       </nav>
 
@@ -347,6 +350,9 @@
       <a href="/shop?collection=la-maison-archive" class="sheet-link" onclick={() => uiState.close()}>LA MAISON ARCHIVE</a>
       <a href="/shop" class="sheet-link" onclick={() => uiState.close()}>ALL CATALOG</a>
       <a href="/maison" class="sheet-link" onclick={() => uiState.close()}>LA MAISON</a>
+      {#if authState.user?.role === 'ADMIN'}
+        <a href="/admin" class="sheet-link" onclick={() => uiState.close()}>ADMIN WORKSPACE</a>
+      {/if}
       <a href="/account" class="sheet-link" onclick={() => uiState.close()}>{authState.user ? 'CLIENT ACCOUNT' : 'LOGIN / REGISTER'}</a>
     </nav>
   </div>
@@ -554,8 +560,8 @@
             ? 'COMPLIMENTARY INDONESIA COURIER DELIVERY APPLIED.'
             : 'STANDARD DELIVERY Rp 150.000 (COMPLIMENTARY ABOVE Rp 10.000.000).'}
         </p>
-        <a href="/account" class="ysl-btn-primary full-width" onclick={() => uiState.close()}>
-          {authState.user ? 'CONTINUE TO CLIENT ACCOUNT' : 'SIGN IN TO CHECKOUT'}
+        <a href="/checkout" class="ysl-btn-primary full-width" onclick={() => uiState.close()}>
+          PROCEED TO CHECKOUT
         </a>
       </div>
     {/if}

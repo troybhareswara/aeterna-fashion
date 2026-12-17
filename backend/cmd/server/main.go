@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -18,14 +20,34 @@ import (
 )
 
 func main() {
-	var staticDirFlag string
+	var staticDirFlag, adminEmailFlag, adminPasswordFileFlag string
 	flag.StringVar(&staticDirFlag, "static-dir", "", "optional static frontend directory")
+	flag.StringVar(&adminEmailFlag, "admin-email", "", "optional bootstrap admin email")
+	flag.StringVar(&adminPasswordFileFlag, "admin-password-file", "", "optional path to bootstrap admin password file")
 	flag.Parse()
 
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo}))
 	cfg := config.Load()
 	if staticDirFlag != "" {
 		cfg.StaticDir = staticDirFlag
+	}
+	if adminEmailFlag != "" {
+		cfg.AdminEmail = strings.TrimSpace(adminEmailFlag)
+	}
+	if adminPasswordFileFlag != "" {
+		cleanPath := filepath.Clean(adminPasswordFileFlag)
+		secretRoot, err := os.OpenRoot(filepath.Dir(cleanPath))
+		if err != nil {
+			logger.Error("failed to open admin secret directory", "error", err)
+			os.Exit(1)
+		}
+		raw, err := secretRoot.ReadFile(filepath.Base(cleanPath))
+		_ = secretRoot.Close()
+		if err != nil {
+			logger.Error("failed to read admin password file", "error", err)
+			os.Exit(1)
+		}
+		cfg.AdminPassword = strings.TrimSpace(string(raw))
 	}
 
 	if err := os.MkdirAll(cfg.MediaDir, 0o750); err != nil {

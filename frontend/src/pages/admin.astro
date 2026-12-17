@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdminWorkspace from '../components/AdminWorkspace.svelte';
+---
+
+<BaseLayout title="AETERNA | Atelier Administration" description="AETERNA Atelier administration console for orders, transfer verification, products, SKU variants, and 4:5 media.">
+  <AdminWorkspace client:load />
+</BaseLayout>

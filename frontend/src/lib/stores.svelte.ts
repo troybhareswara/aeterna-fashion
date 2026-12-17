@@ -85,6 +85,10 @@ class AuthStore {
     void wishlistState.syncFromServer();
   }
 
+  updateUser(user: User) {
+    this.user = user;
+  }
+
   async signOut() {
     if (this.csrfToken) {
       try {
@@ -154,6 +158,11 @@ class BagStore {
 
   remove(variantId: number) {
     this.items = this.items.filter((item) => item.variantId !== variantId);
+    this.persist();
+  }
+
+  clear() {
+    this.items = [];
     this.persist();
   }
 
