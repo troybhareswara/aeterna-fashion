@@ -1,6 +1,7 @@
 package api
 
 import (
+	"bytes"
 	"context"
 	"crypto/subtle"
 	"encoding/json"
@@ -33,21 +34,23 @@ type ctxKey string
 const sessionCtxKey ctxKey = "session"
 
 type Server struct {
-	cfg       config.Config
-	store     *store.Store
-	mediaRoot *os.Root
-	proofRoot *os.Root
-	limiter   *ipLimiter
-	router    chi.Router
+	cfg        config.Config
+	store      *store.Store
+	mediaRoot  *os.Root
+	proofRoot  *os.Root
+	staticRoot *os.Root
+	limiter    *ipLimiter
+	router     chi.Router
 }
 
-func NewServer(cfg config.Config, st *store.Store, mediaRoot, proofRoot *os.Root) *Server {
+func NewServer(cfg config.Config, st *store.Store, mediaRoot, proofRoot, staticRoot *os.Root) *Server {
 	s := &Server{
-		cfg:       cfg,
-		store:     st,
-		mediaRoot: mediaRoot,
-		proofRoot: proofRoot,
-		limiter:   newIPLimiter(30, time.Minute),
+		cfg:        cfg,
+		store:      st,
+		mediaRoot:  mediaRoot,
+		proofRoot:  proofRoot,
+		staticRoot: staticRoot,
+		limiter:    newIPLimiter(30, time.Minute),
 	}
 	s.router = s.routes()
 	return s
@@ -137,6 +140,11 @@ func (s *Server) routes() chi.Router {
 			r.Get("/orders/{id}/payment-proof", s.handleAdminServePaymentProof)
 		})
 	})
+
+	if s.staticRoot != nil {
+		fileServer := http.FileServerFS(s.staticRoot.FS())
+		r.NotFound(fileServer.ServeHTTP)
+	}
 
 	return r
 }
@@ -321,6 +329,12 @@ func serveRootFile(w http.ResponseWriter, r *http.Request, root *os.Root, filena
 		return
 	}
 
+	data, err := io.ReadAll(io.LimitReader(f, security.MaxUploadBytes+1))
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "INTERNAL_ERROR", "failed to read file")
+		return
+	}
+
 	if strings.EqualFold(filepath.Ext(filename), ".svg") {
 		w.Header().Set("Content-Type", "image/svg+xml")
 	}
@@ -331,7 +345,7 @@ func serveRootFile(w http.ResponseWriter, r *http.Request, root *os.Root, filena
 	} else {
 		w.Header().Set("Cache-Control", "public, max-age=2592000, immutable")
 	}
-	http.ServeContent(w, r, filename, info.ModTime(), f)
+	http.ServeContent(w, r, filename, info.ModTime(), bytes.NewReader(data))
 }
 
 type ipBucket struct {

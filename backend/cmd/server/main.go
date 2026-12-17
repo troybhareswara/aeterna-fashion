@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"flag"
 	"log/slog"
 	"net/http"
 	"os"
@@ -17,8 +18,15 @@ import (
 )
 
 func main() {
+	var staticDirFlag string
+	flag.StringVar(&staticDirFlag, "static-dir", "", "optional static frontend directory")
+	flag.Parse()
+
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo}))
 	cfg := config.Load()
+	if staticDirFlag != "" {
+		cfg.StaticDir = staticDirFlag
+	}
 
 	if err := os.MkdirAll(cfg.MediaDir, 0o750); err != nil {
 		logger.Error("failed to create media directory", "error", err)
@@ -59,9 +67,19 @@ func main() {
 	}
 	cancelStartup()
 
+	var staticRoot *os.Root
+	if cfg.StaticDir != "" {
+		staticRoot, err = os.OpenRoot(cfg.StaticDir)
+		if err != nil {
+			logger.Error("failed to open static directory", "error", err)
+			os.Exit(1)
+		}
+		defer func() { _ = staticRoot.Close() }()
+	}
+
 	srv := &http.Server{
 		Addr:              cfg.ListenAddr,
-		Handler:           api.NewServer(cfg, store.New(sqlDB), mediaRoot, proofRoot),
+		Handler:           api.NewServer(cfg, store.New(sqlDB), mediaRoot, proofRoot, staticRoot),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,

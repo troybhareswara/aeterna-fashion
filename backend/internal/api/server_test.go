@@ -90,7 +90,7 @@ func setupTestEnv(t *testing.T) *testEnv {
 		ProofDir:     proofDir,
 		CookieSecure: true,
 	}
-	srv := httptest.NewTLSServer(api.NewServer(cfg, store.New(sqlDB), mediaRoot, proofRoot))
+	srv := httptest.NewTLSServer(api.NewServer(cfg, store.New(sqlDB), mediaRoot, proofRoot, nil))
 	t.Cleanup(srv.Close)
 
 	clientJar, _ := cookiejar.New(nil)

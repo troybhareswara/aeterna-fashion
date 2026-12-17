@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductDetail from '../components/ProductDetail.svelte';
+---
+
+<BaseLayout title="AETERNA | Piece Detail" description="Inspect AETERNA piece specifications, sizing, material composition, and live stock availability.">
+  <ProductDetail client:load />
+</BaseLayout>

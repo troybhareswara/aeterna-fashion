@@ -10,6 +10,7 @@ type Config struct {
 	DBPath        string
 	MediaDir      string
 	ProofDir      string
+	StaticDir     string
 	CookieSecure  bool
 	AllowedOrigin string
 	AdminEmail    string
@@ -22,6 +23,7 @@ func Load() Config {
 		DBPath:        envOrDefault("AETERNA_DB_PATH", "./data/aeterna.db"),
 		MediaDir:      envOrDefault("AETERNA_MEDIA_DIR", "./uploads/media"),
 		ProofDir:      envOrDefault("AETERNA_PROOF_DIR", "./data/proofs"),
+		StaticDir:     strings.TrimSpace(os.Getenv("AETERNA_STATIC_DIR")),
 		CookieSecure:  strings.EqualFold(os.Getenv("AETERNA_COOKIE_SECURE"), "true"),
 		AllowedOrigin: strings.TrimSpace(os.Getenv("AETERNA_ALLOWED_ORIGIN")),
 		AdminEmail:    strings.TrimSpace(os.Getenv("AETERNA_ADMIN_EMAIL")),

@@ -1,0 +1,53 @@
+---
+import '../styles/design-system.css';
+import GlobalShell from '../components/GlobalShell.svelte';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  heroDark?: boolean;
+}
+
+const {
+  title,
+  description = 'AETERNA Parisian-inspired luxury fashion house. Tailoring, leather goods, footwear, and archival editions.',
+  heroDark = false
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
+    <GlobalShell client:load heroDark={heroDark} />
+    <main id="main-content" class:list={[{ 'with-header-offset': !heroDark }]}>
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .with-header-offset {
+    padding-top: var(--ysl-header-height-mobile);
+  }
+
+  @media (min-width: 720px) {
+    .with-header-offset {
+      padding-top: var(--ysl-header-height-tablet);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .with-header-offset {
+      padding-top: var(--ysl-header-height-desktop);
+    }
+  }
+</style>

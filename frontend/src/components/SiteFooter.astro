@@ -1,0 +1,137 @@
+---
+---
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <p class="footer-heading">COLLECTIONS</p>
+      <ul class="footer-list">
+        <li><a href="/shop?collection=womens-autumn-26">WOMEN'S AUTUMN 26</a></li>
+        <li><a href="/shop?collection=mens-winter-26">MEN'S WINTER 26</a></li>
+        <li><a href="/shop?collection=la-maison-archive">LA MAISON ARCHIVE</a></li>
+        <li><a href="/shop">ALL CATALOG</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-heading">CATEGORIES</p>
+      <ul class="footer-list">
+        <li><a href="/shop?gender=WOMEN&category=women-handbags">WOMEN HANDBAGS</a></li>
+        <li><a href="/shop?gender=WOMEN&category=women-ready-to-wear">WOMEN READY TO WEAR</a></li>
+        <li><a href="/shop?gender=MEN&category=men-ready-to-wear">MEN READY TO WEAR</a></li>
+        <li><a href="/shop?gender=MEN&category=men-shoes">MEN SHOES</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-heading">CLIENT SERVICE</p>
+      <ul class="footer-list">
+        <li><a href="/maison#shipping">SHIPPING &amp; DELIVERY</a></li>
+        <li><a href="/maison#payment">PAYMENT &amp; ORDERS</a></li>
+        <li><a href="/maison#care">CARE &amp; MATERIALS</a></li>
+        <li><a href="/account">CLIENT ACCOUNT</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-heading">LA MAISON</p>
+      <ul class="footer-list">
+        <li><a href="/maison#philosophy">ATELIER PHILOSOPHY</a></li>
+        <li><a href="/maison#contact">JAKARTA CLIENT DESK</a></li>
+        <li><a href="/maison#legal">PRIVACY &amp; TERMS</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>INDONESIA Rp / ID</span>
+    <span>AETERNA</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ysl-canvas);
+    color: var(--ysl-ink-primary);
+    border-top: 1px solid var(--ysl-border-subtle);
+    padding: 56px 20px 40px;
+  }
+
+  .footer-grid {
+    max-width: 1024px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .footer-heading {
+    margin: 0 0 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .footer-list a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .footer-list a:hover {
+    color: var(--ysl-ink-secondary);
+  }
+
+  .footer-bottom {
+    max-width: 1024px;
+    margin: 44px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--ysl-border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ysl-ink-secondary);
+  }
+
+  @media (min-width: 720px) {
+    .site-footer {
+      padding: 68px 32px 48px;
+    }
+
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 48px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .footer-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 68px;
+      text-align: left;
+    }
+
+    .footer-list a {
+      justify-content: flex-start;
+    }
+  }
+</style>

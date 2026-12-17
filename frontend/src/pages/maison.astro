@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="AETERNA | La Maison & Client Service" description="AETERNA atelier philosophy, delivery terms, leather care, and client service information.">
+  <article class="maison-page">
+    <header class="maison-head">
+      <h1 class="maison-title">LA MAISON AETERNA</h1>
+      <p class="maison-sub">BRUTALIST PARISIAN EDITORIAL SILHOUETTES FOR INDONESIA</p>
+    </header>
+
+    <section id="philosophy" class="maison-section">
+      <h2>ATELIER PHILOSOPHY</h2>
+      <p>
+        AETERNA constructs structured tailoring, calfskin leather goods, and architectural footwear around pure monochrome discipline.
+        Every garment focuses on cut, proportion, and material longevity rather than seasonal ornament.
+      </p>
+    </section>
+
+    <section id="shipping" class="maison-section">
+      <h2>SHIPPING &amp; DELIVERY</h2>
+      <p>
+        Orders within Indonesia ship via insured courier from Jakarta. Delivery is complimentary on verified orders of Rp 10.000.000 and above;
+        orders below Rp 10.000.000 carry a flat delivery fee of Rp 150.000. Tracking numbers are issued in your Client Account once dispatched.
+      </p>
+    </section>
+
+    <section id="payment" class="maison-section">
+      <h2>PAYMENT &amp; ORDERS</h2>
+      <p>
+        All prices are listed in Indonesian Rupiah (IDR). Stock for your selected SKU is reserved upon order creation.
+        Transfer receipts uploaded in your Client Account are verified by our administration desk before dispatch; rejected or expired orders release reserved stock automatically.
+      </p>
+    </section>
+
+    <section id="care" class="maison-section">
+      <h2>CARE &amp; MATERIALS</h2>
+      <p>
+        Store smooth and grained calfskin pieces inside their cotton dust bag away from direct heat and humidity.
+        Virgin wool tailoring and silk linings should be maintained exclusively through specialist dry cleaning.
+      </p>
+    </section>
+
+    <section id="contact" class="maison-section">
+      <h2>JAKARTA CLIENT DESK</h2>
+      <p>
+        Client inquiries regarding sizing, pre-order allocations, and order verification are handled through your registered Client Account
+        or via email at client@aeterna.bhareswara.site.
+      </p>
+    </section>
+
+    <section id="legal" class="maison-section">
+      <h2>PRIVACY &amp; TERMS</h2>
+      <p>
+        Account credentials are stored using Argon2id cryptographic hashing and protected by HttpOnly session cookies.
+        Uploaded payment transfer receipts are stored privately and accessed strictly by the order owner and authorized administrators.
+      </p>
+    </section>
+
+    <div class="maison-cta">
+      <a href="/shop" class="ysl-btn-primary">BROWSE CATALOG</a>
+      <a href="/account" class="ysl-btn-secondary">CLIENT ACCOUNT</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .maison-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 20px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .maison-head {
+    text-align: center;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--ysl-border-strong);
+  }
+
+  .maison-title {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .maison-sub {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--ysl-ink-secondary);
+    text-transform: uppercase;
+  }
+
+  .maison-section {
+    scroll-margin-top: 100px;
+  }
+
+  .maison-section h2 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .maison-section p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+    color: var(--ysl-ink-primary);
+  }
+
+  .maison-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+  }
+</style>

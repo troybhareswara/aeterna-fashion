@@ -13,4 +13,10 @@ updates:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
-  # Add /frontend (npm) once frontend/package.json exists in Phase 4.
+
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5

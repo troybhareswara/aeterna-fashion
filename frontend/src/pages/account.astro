@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AccountPortal from '../components/AccountPortal.svelte';
+---
+
+<BaseLayout title="AETERNA | Client Account" description="Sign in or register for your AETERNA client account to save wishlist pieces and manage orders.">
+  <AccountPortal client:load />
+</BaseLayout>
