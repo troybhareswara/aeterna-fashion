@@ -723,7 +723,7 @@
     colTitle = '';
     colSlug = '';
     colSeason = '';
-    colHeroUrl = '/api/media/hero-winter26.svg';
+    colHeroUrl = '/api/media/seed-hero-mens-winter-26.jpg';
     colCtaLabel = 'DISCOVER';
     colSortOrder = String(collections.length + 1);
     colIsActive = true;
@@ -1790,7 +1790,7 @@
               </div>
               <div class="ysl-field">
                 <label for="col-hero" class="ysl-label">HERO MEDIA URL *</label>
-                <input id="col-hero" type="text" class="ysl-input-underline" placeholder="/api/media/hero-winter26.svg" bind:value={colHeroUrl} />
+                <input id="col-hero" type="text" class="ysl-input-underline" placeholder="/api/media/seed-hero-mens-winter-26.jpg" bind:value={colHeroUrl} />
               </div>
               <div class="ysl-field">
                 <label for="col-sort" class="ysl-label">SORT ORDER</label>

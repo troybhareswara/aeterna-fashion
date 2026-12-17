@@ -3,12 +3,16 @@ package db
 import (
 	"context"
 	"database/sql"
+	"embed"
 	"fmt"
 	"os"
 	"strings"
 
 	"github.com/troybhareswara/aeterna-fashion/backend/internal/security"
 )
+
+//go:embed seed_media/*.jpg
+var seedMediaFS embed.FS
 
 type seedVariant struct {
 	SKU               string
@@ -39,6 +43,9 @@ func Seed(ctx context.Context, sqlDB *sql.DB, mediaRoot *os.Root, adminEmail, ad
 	if err := ensureBootstrapAdmin(ctx, sqlDB, adminEmail, adminPassword); err != nil {
 		return err
 	}
+	if err := syncSeedMediaAndUpgradeLegacy(ctx, sqlDB, mediaRoot); err != nil {
+		return err
+	}
 
 	var count int64
 	if err := sqlDB.QueryRowContext(ctx, `SELECT COUNT(*) FROM collections`).Scan(&count); err != nil {
@@ -58,14 +65,14 @@ func Seed(ctx context.Context, sqlDB *sql.DB, mediaRoot *os.Root, adminEmail, ad
 		slug, title, season, heroFile, cta string
 		order                              int64
 	}{
-		{"womens-autumn-26", "WOMEN'S AUTUMN 26", "AW26", "seed-hero-womens-autumn-26.svg", "DISCOVER", 1},
-		{"mens-winter-26", "MEN'S WINTER 26", "FW26", "seed-hero-mens-winter-26.svg", "EXPLORE", 2},
-		{"la-maison-archive", "LA MAISON ARCHIVE", "ARC26", "seed-hero-archive-26.svg", "VIEW", 3},
+		{"womens-autumn-26", "WOMEN'S AUTUMN 26", "AW26", "seed-hero-womens-autumn-26.jpg", "DISCOVER", 1},
+		{"mens-winter-26", "MEN'S WINTER 26", "FW26", "seed-hero-mens-winter-26.jpg", "EXPLORE", 2},
+		{"la-maison-archive", "LA MAISON ARCHIVE", "ARC26", "seed-hero-archive-26.jpg", "VIEW", 3},
 	}
 
 	collectionIDs := make(map[string]int64, len(collections))
 	for _, c := range collections {
-		if err := writeDummyPlate(mediaRoot, c.heroFile, c.title, c.season, true); err != nil {
+		if err := copySeedMedia(mediaRoot, c.heroFile); err != nil {
 			return err
 		}
 		res, err := tx.ExecContext(ctx,
@@ -299,13 +306,13 @@ func Seed(ctx context.Context, sqlDB *sql.DB, mediaRoot *os.Root, adminEmail, ad
 			}
 		}
 
-		studioFile := fmt.Sprintf("seed-%s-studio.svg", p.Slug)
-		editorialFile := fmt.Sprintf("seed-%s-editorial.svg", p.Slug)
+		studioFile := fmt.Sprintf("seed-%s-studio.jpg", p.Slug)
+		editorialFile := fmt.Sprintf("seed-%s-editorial.jpg", p.Slug)
 
-		if err := writeDummyPlate(mediaRoot, studioFile, p.Name, p.PlateCode+" STUDIO", false); err != nil {
+		if err := copySeedMedia(mediaRoot, studioFile); err != nil {
 			return err
 		}
-		if err := writeDummyPlate(mediaRoot, editorialFile, p.Name, p.PlateCode+" EDITORIAL", true); err != nil {
+		if err := copySeedMedia(mediaRoot, editorialFile); err != nil {
 			return err
 		}
 
@@ -355,53 +362,57 @@ func ensureBootstrapAdmin(ctx context.Context, sqlDB *sql.DB, email, rawPassword
 	return err
 }
 
-func writeDummyPlate(root *os.Root, filename, title, code string, dark bool) error {
+func syncSeedMediaAndUpgradeLegacy(ctx context.Context, sqlDB *sql.DB, mediaRoot *os.Root) error {
+	if mediaRoot != nil {
+		entries, err := seedMediaFS.ReadDir("seed_media")
+		if err != nil {
+			return err
+		}
+		for _, entry := range entries {
+			if entry.IsDir() {
+				continue
+			}
+			if err := copySeedMedia(mediaRoot, entry.Name()); err != nil {
+				return err
+			}
+		}
+	}
+	// Upgrade pre-existing seeded SVG placeholder paths to real JPEGs without touching custom admin uploads.
+	if _, err := sqlDB.ExecContext(ctx,
+		`UPDATE collections
+		 SET hero_media_url = REPLACE(hero_media_url, '.svg', '.jpg')
+		 WHERE hero_media_url LIKE '/api/media/seed-%.svg'`,
+	); err != nil {
+		return err
+	}
+	if _, err := sqlDB.ExecContext(ctx,
+		`UPDATE product_media
+		 SET file_path = REPLACE(file_path, '.svg', '.jpg')
+		 WHERE file_path LIKE '/api/media/seed-%.svg'`,
+	); err != nil {
+		return err
+	}
+	return nil
+}
+
+func copySeedMedia(root *os.Root, filename string) error {
 	if root == nil {
 		return nil
 	}
 	if _, err := root.Stat(filename); err == nil {
 		return nil
 	}
-
-	bg := "#F6F5F3"
-	fg := "#000000"
-	frame := "#D8D6D1"
-	if dark {
-		bg = "#151B17"
-		fg = "#FFFFFF"
-		frame = "#3A423C"
+	data, err := seedMediaFS.ReadFile("seed_media/" + filename)
+	if err != nil {
+		return err
 	}
-
-	escapedTitle := escapeXML(title)
-	escapedCode := escapeXML(code)
-	svg := fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
-<rect width="800" height="1000" fill="%s"/>
-<rect x="64" y="64" width="672" height="872" fill="none" stroke="%s" stroke-width="1"/>
-<line x1="64" y1="500" x2="736" y2="500" stroke="%s" stroke-width="1"/>
-<line x1="400" y1="64" x2="400" y2="936" stroke="%s" stroke-width="1"/>
-<text x="400" y="455" text-anchor="middle" fill="%s" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4">AETERNA</text>
-<text x="400" y="486" text-anchor="middle" fill="%s" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="2">%s</text>
-<text x="400" y="542" text-anchor="middle" fill="%s" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" letter-spacing="1.5">%s</text>
-</svg>`, bg, frame, frame, frame, fg, fg, escapedCode, fg, escapedTitle)
-
 	f, err := root.OpenFile(filename, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
 	if err != nil {
 		return err
 	}
-	if _, err := f.WriteString(svg); err != nil {
+	if _, err := f.Write(data); err != nil {
 		_ = f.Close()
 		return err
 	}
 	return f.Close()
-}
-
-func escapeXML(s string) string {
-	r := strings.NewReplacer(
-		"&", "&amp;",
-		"<", "&lt;",
-		">", "&gt;",
-		`"`, "&quot;",
-		"'", "&apos;",
-	)
-	return r.Replace(s)
 }

@@ -9,9 +9,9 @@ import HomeCuratedGrid from '../components/HomeCuratedGrid.svelte';
   <div class="cinema-stack">
     <article class="cinema-frame frame-one">
       <img
-        src="/api/media/seed-hero-womens-autumn-26.svg"
+        src="/api/media/seed-hero-womens-autumn-26.jpg"
         alt="AETERNA Women's Autumn 26 Campaign"
-        width="800"
+        width="1600"
         height="1000"
         fetchpriority="high"
         loading="eager"
@@ -31,9 +31,9 @@ import HomeCuratedGrid from '../components/HomeCuratedGrid.svelte';
 
     <article class="cinema-frame frame-two">
       <img
-        src="/api/media/seed-hero-mens-winter-26.svg"
+        src="/api/media/seed-hero-mens-winter-26.jpg"
         alt="AETERNA Men's Winter 26 Campaign"
-        width="800"
+        width="1600"
         height="1000"
         loading="lazy"
         decoding="async"
@@ -50,6 +50,28 @@ import HomeCuratedGrid from '../components/HomeCuratedGrid.svelte';
         </span>
       </div>
     </article>
+
+    <article class="cinema-frame frame-three">
+      <img
+        src="/api/media/seed-hero-archive-26.jpg"
+        alt="AETERNA La Maison Archive Campaign"
+        width="1600"
+        height="1000"
+        loading="lazy"
+        decoding="async"
+        class="cinema-media"
+      />
+      <div class="cinema-scrim" aria-hidden="true"></div>
+      <div class="cinema-caption">
+        <h2 class="hero-title">LA MAISON ARCHIVE</h2>
+        <a href="/shop?collection=la-maison-archive" class="hero-cta">VIEW</a>
+        <span class="chevron-down" aria-hidden="true">
+          <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M1 1l5 5 5-5" />
+          </svg>
+        </span>
+      </div>
+    </article>
   </div>
 
   <section class="double-gallery" aria-label="Featured categories">
@@ -58,7 +80,7 @@ import HomeCuratedGrid from '../components/HomeCuratedGrid.svelte';
         <a href="/shop?gender=WOMEN&category=women-handbags" class="editorial-link">
           <div class="editorial-frame">
             <img
-              src="/api/media/seed-nocturne-medium-in-smooth-calfskin-studio.svg"
+              src="/api/media/seed-nocturne-medium-in-smooth-calfskin-studio.jpg"
               alt="Women's leather handbags collection"
               width="800"
               height="1000"
@@ -75,7 +97,7 @@ import HomeCuratedGrid from '../components/HomeCuratedGrid.svelte';
         <a href="/shop?gender=WOMEN&category=women-ready-to-wear" class="editorial-link">
           <div class="editorial-frame">
             <img
-              src="/api/media/seed-le-smoking-grain-de-poudre-jacket-studio.svg"
+              src="/api/media/seed-le-smoking-grain-de-poudre-jacket-studio.jpg"
               alt="Women's tailored ready to wear collection"
               width="800"
               height="1000"
@@ -114,6 +136,10 @@ import HomeCuratedGrid from '../components/HomeCuratedGrid.svelte';
 
   .frame-two {
     z-index: 20;
+  }
+
+  .frame-three {
+    z-index: 25;
   }
 
   .cinema-media {
